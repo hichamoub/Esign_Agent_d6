@@ -289,5 +289,5 @@ Le flux GitHub Actions `Exécutables` fabrique les quatre exécutables avec PyIn
 ## Licence
 
 Ce logiciel est distribué sous licence MIT : voir le fichier [LICENSE](LICENSE).
-Les bibliothèques utilisées (PyKCS11, cryptography…) gardent leur propre licence.
+Les bibliothèques utilisées (python-pkcs11, asn1crypto) gardent leur propre licence.
 Le pilote PKCS#11 de la clé (SafeNet, etc.) n'est pas fourni : il s'installe à part, selon les conditions de son éditeur.
