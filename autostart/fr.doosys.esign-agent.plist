@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Démarrage automatique de l'agent à l'ouverture de session (macOS).
+     Remplacez VOTRE_NOM par votre nom d'utilisateur, puis copiez ce fichier dans ~/Library/LaunchAgents/ -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>fr.doosys.esign-agent</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/VOTRE_NOM/Applications/EsignAgent/esign-agent</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+    <key>StandardOutPath</key>
+    <string>/Users/VOTRE_NOM/Library/Logs/esign-agent.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/VOTRE_NOM/Library/Logs/esign-agent.log</string>
+</dict>
+</plist>

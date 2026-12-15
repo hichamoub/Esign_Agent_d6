@@ -1,0 +1,14 @@
+# Démarrage automatique de l'agent à l'ouverture de session (Linux, systemd utilisateur).
+# Copier dans ~/.config/systemd/user/ puis : systemctl --user enable --now esign-agent
+[Unit]
+Description=Agent de signature électronique (clé USB PKCS#11)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/esign-agent
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

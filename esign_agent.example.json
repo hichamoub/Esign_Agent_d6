@@ -1,0 +1,6 @@
+{
+    "library": "/usr/local/lib/libeTPkcs11.dylib",
+    "port": 17443,
+    "origins": ["https://votre-application.example"],
+    "slot_label": null
+}

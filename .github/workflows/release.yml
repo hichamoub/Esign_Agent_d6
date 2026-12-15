@@ -1,0 +1,91 @@
+# Fabrique les exécutables autonomes de l'agent et les joint à une version GitHub.
+# Une version est publiée en poussant une étiquette : git tag v1.1.0 && git push origin v1.1.0
+name: Exécutables
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x64
+            exe: esign-agent.exe
+          - os: macos-latest
+            name: macos-arm64
+            exe: esign-agent
+          - os: macos-15-intel
+            name: macos-x64
+            exe: esign-agent
+          - os: ubuntu-22.04
+            name: linux-x64
+            exe: esign-agent
+    steps:
+      - uses: actions/checkout@v4
+
+      # Python de python.org (Tk 8.6 intégré) : pas de dépendance au Python du système
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dépendances
+        run: python -m pip install -r requirements.txt pyinstaller
+
+      - name: Exécutable autonome
+        run: pyinstaller --onefile --name esign-agent --collect-all pkcs11 --hidden-import tkinter esign_agent.py
+
+      - name: Contrôle
+        run: ./dist/${{ matrix.exe }} --version
+
+      - name: Archive
+        shell: python
+        run: |
+          import os, shutil, zipfile
+          name = "esign-agent-${{ github.ref_name }}-${{ matrix.name }}".replace("/", "-")
+          folder = os.path.join("package", "EsignAgent")
+          os.makedirs(folder)
+          for source in ("dist/${{ matrix.exe }}", "esign_agent.example.json", "README.md", "CHANGELOG.md"):
+              shutil.copy2(source, folder)
+          with zipfile.ZipFile(name + ".zip", "w", zipfile.ZIP_DEFLATED) as archive:
+              for root, _dirs, files in os.walk("package"):
+                  for file in files:
+                      path = os.path.join(root, file)
+                      info = zipfile.ZipInfo.from_file(path, os.path.relpath(path, "package"))
+                      info.compress_type = zipfile.ZIP_DEFLATED
+                      with open(path, "rb") as handle:
+                          archive.writestr(info, handle.read())  # garde le droit d'exécution
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: esign-agent-*.zip
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Empreintes SHA-256
+        run: cd artifacts && sha256sum *.zip > SHA256SUMS.txt
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/*.zip
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true
