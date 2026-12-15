@@ -11,6 +11,8 @@ navigateur du même poste, lui demande :
 La clé privée ne quitte jamais la clé USB et le code PIN n'est jamais transmis à l'application.
 Seules les adresses d'application déclarées (--origin) sont servies.
 
+Licence MIT, Copyright (c) 2026 Doosys : voir le fichier LICENSE.
+
 Exemples :
   python esign_agent.py --library "C:\\Windows\\System32\\eTPKCS11.dll" --origin https://mon-odoo.example
   python esign_agent.py --config esign_agent.json

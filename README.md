@@ -285,3 +285,9 @@ git push origin v1.1.0
 ```
 
 Le flux GitHub Actions `Exécutables` fabrique les quatre exécutables avec PyInstaller, vérifie qu'ils démarrent, puis les joint à la version avec leurs empreintes SHA-256.
+
+## Licence
+
+Ce logiciel est distribué sous licence MIT : voir le fichier [LICENSE](LICENSE).
+Les bibliothèques utilisées (PyKCS11, cryptography…) gardent leur propre licence.
+Le pilote PKCS#11 de la clé (SafeNet, etc.) n'est pas fourni : il s'installe à part, selon les conditions de son éditeur.
